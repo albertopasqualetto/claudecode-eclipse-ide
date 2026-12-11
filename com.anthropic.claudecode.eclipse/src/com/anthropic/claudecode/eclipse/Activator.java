@@ -493,10 +493,13 @@ public class Activator extends AbstractUIPlugin {
 
     @Override
     protected void initializeImageRegistry(ImageRegistry registry) {
-        putImage(registry, getBundle(), Constants.IMG_CLEAR_REFRESH, "clear_co.svg");
-        putImage(registry, getBundle(), Constants.IMG_NEW_CLI_SESSION, "new_cli_session.svg");
-        putImage(registry, getBundle(), Constants.IMG_SCROLL_LOCK, "scroll_lock.svg");
-        putImage(registry, getBundle(), Constants.IMG_SESSION_HISTORY, "session_history.svg");
+        // SWT draws SVG only through its org.eclipse.swt.svg fragment; Eclipse releases without it
+        // (2024-06 and earlier) get the PNG renderings, or the toolbar buttons lose their icons.
+        String ext = com.anthropic.claudecode.eclipse.tools.ToolSupport.installed("org.eclipse.swt.svg") ? ".svg" : ".png";
+        putImage(registry, getBundle(), Constants.IMG_CLEAR_REFRESH, "clear_co" + ext);
+        putImage(registry, getBundle(), Constants.IMG_NEW_CLI_SESSION, "new_cli_session" + ext);
+        putImage(registry, getBundle(), Constants.IMG_SCROLL_LOCK, "scroll_lock" + ext);
+        putImage(registry, getBundle(), Constants.IMG_SESSION_HISTORY, "session_history" + ext);
     }
 
     private static void putImage(ImageRegistry registry, Bundle bundle, String key, String fileName) {

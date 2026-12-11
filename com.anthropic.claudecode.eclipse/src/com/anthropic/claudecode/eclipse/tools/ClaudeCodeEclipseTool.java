@@ -35,7 +35,9 @@ public class ClaudeCodeEclipseTool implements McpTool {
     private final Map<String, Module> modules = new LinkedHashMap<>();
 
     public ClaudeCodeEclipseTool() {
-        this(new ClaudeCodeViewModule(), new ClaudeTerminalModule(), new ClaudeIdeServerModule());
+        this(com.anthropic.claudecode.eclipse.ui.TerminalAvailability.isAvailable()
+                ? new Module[] { new ClaudeCodeViewModule(), new ClaudeTerminalModule(), new ClaudeIdeServerModule() }
+                : new Module[] { new ClaudeCodeViewModule(), new ClaudeIdeServerModule() });
     }
 
     ClaudeCodeEclipseTool(Module... modules) {
