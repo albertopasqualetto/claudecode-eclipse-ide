@@ -5,6 +5,7 @@ import org.eclipse.ui.IWorkbenchPage;
 
 import com.anthropic.claudecode.eclipse.editor.UiHelper;
 import com.anthropic.claudecode.eclipse.ui.ClaudeCliView;
+import com.anthropic.claudecode.eclipse.ui.TerminalAvailability;
 
 public class ClaudeStartup implements IStartup {
 
@@ -23,7 +24,7 @@ public class ClaudeStartup implements IStartup {
 
         // Optionally open a fresh Claude Terminal tab on launch (PREF_AUTO_START, opt-in).
         if (activator.getPreferenceStore().getBoolean(Constants.PREF_AUTO_START)
-                && com.anthropic.claudecode.eclipse.ui.TerminalAvailability.isAvailable()) {
+                && TerminalAvailability.isAvailable()) {
             UiHelper.asyncExec(this::openClaudeTerminal);
         }
     }

@@ -48,7 +48,6 @@ SOFTWARE.
       <discovery label="Github site" url="https://github.com/eilonwy06/claudecode-eclipse-ide"/>
    </url>
 
-
    <plugin
          id="com.anthropic.claudecode.eclipse"
          version="0.0.0"/>
